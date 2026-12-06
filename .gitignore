@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Build output (AOE Tech Radar, Next.js, generic)
+build/
+dist/
+out/
+.next/
+.techradar/
+
+# Caches
+.cache/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Test coverage
+coverage/
+
+# Editors and IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Draw.io local backups
+*.drawio.bkp
+*.drawio.dtmp
+
+# Temporary files
+tmp/
+.tmp/
