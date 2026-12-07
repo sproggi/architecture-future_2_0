@@ -1,0 +1,123 @@
+{
+  "basePath": "/",
+  "baseUrl": "",
+  "editUrl": "",
+  "logoFile": "logo.svg",
+  "jsFile": "",
+  "toggles": {
+    "showChart": true,
+    "showTagFilter": true,
+    "showQuadrantList": true,
+    "showEmptyRings": false
+  },
+  "sections": ["radar", "tags", "list"],
+  "colors": {
+    "foreground": "#1f2937",
+    "background": "#f5f1e8",
+    "highlight": "#b45309",
+    "content": "#ffffff",
+    "text": "#374151",
+    "link": "#b45309",
+    "border": "rgba(31, 41, 55, 0.14)",
+    "tag": "rgba(31, 41, 55, 0.07)"
+  },
+  "quadrants": [
+    {
+      "id": "languages-and-frameworks",
+      "title": "Языки и Фреймворки",
+      "description": "Стек разработки доменов: клиника, финтех, ИИ и портал.",
+      "color": "#1d4ed8"
+    },
+    {
+      "id": "methods-and-patterns",
+      "title": "Практики и Паттерны",
+      "description": "Как проектируем и развиваем домены, данные и интеграции.",
+      "color": "#0f766e"
+    },
+    {
+      "id": "platforms-and-operations",
+      "title": "Платформы и Инфраструктура",
+      "description": "Облако, хранение, сеть, безопасность и эксплуатация.",
+      "color": "#4d7c0f"
+    },
+    {
+      "id": "tools",
+      "title": "Инструменты",
+      "description": "Инструменты интеграции, трансформаций, каталога, BI и доступа.",
+      "color": "#b45309"
+    }
+  ],
+  "rings": [
+    {
+      "id": "adopt",
+      "title": "Внедряем",
+      "description": "Стандарт целевой архитектуры: используем по умолчанию.",
+      "color": "#2f6f4e",
+      "radius": 0.5,
+      "strokeWidth": 5
+    },
+    {
+      "id": "trial",
+      "title": "Пилотируем",
+      "description": "Проверяем на ограниченном домене, риск понятен.",
+      "color": "#2563eb",
+      "radius": 0.69,
+      "strokeWidth": 3
+    },
+    {
+      "id": "assess",
+      "title": "Изучаем",
+      "description": "Исследуем, но не строим критичные сценарии.",
+      "color": "#b45309",
+      "radius": 0.85,
+      "strokeWidth": 2
+    },
+    {
+      "id": "hold",
+      "title": "Выводим",
+      "description": "Не развиваем и не берём в новые проекты; планируем вывод.",
+      "color": "#b91c1c",
+      "radius": 1,
+      "strokeWidth": 0.75
+    }
+  ],
+  "flags": {
+    "new": {
+      "color": "#0f766e",
+      "title": "Новое",
+      "titleShort": "N",
+      "description": "Новое в этой версии радара"
+    },
+    "changed": {
+      "color": "#b45309",
+      "title": "Изменено",
+      "titleShort": "C",
+      "description": "Недавно менялось"
+    },
+    "default": {
+      "description": "Без изменений"
+    }
+  },
+  "chart": {
+    "size": 900,
+    "blipSize": 13
+  },
+  "social": [],
+  "imprint": "",
+  "labels": {
+    "title": "Технологический радар «Будущее 2.0»",
+    "imprint": "",
+    "quadrant": "Технические области",
+    "quadrantOverview": "Подробнее",
+    "zoomIn": "Приблизить",
+    "filterByTag": "Отфильтровать по тегу",
+    "footer": "Архитектурный радар в рамках проектной работы «Будущее 2.0»",
+    "notUpdated": "Давно не менялось",
+    "notFound": "404",
+    "pageAbout": "О радаре",
+    "pageOverview": "Обзор технологий",
+    "pageSearch": "Поиск",
+    "searchPlaceholder": "Что ищете?",
+    "metaDescription": "Технологический радар компании «Будущее 2.0»: домены, данные, интеграция, безопасность и портал самообслуживания."
+  }
+}

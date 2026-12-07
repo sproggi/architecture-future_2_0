@@ -1,0 +1,164 @@
+digraph future20_terraform {
+  graph [
+    rankdir=LR,
+    fontname="DejaVu Sans",
+    fontsize=16,
+    labelloc=t,
+    label="Автоматизация развёртывания «Будущее 2.0»: Terraform + Yandex Cloud IaaS",
+    bgcolor="white",
+    pad=0.35,
+    nodesep=0.35,
+    ranksep=0.7,
+    compound=true
+  ]
+
+  node [
+    fontname="DejaVu Sans",
+    fontsize=10,
+    shape=box,
+    style="rounded,filled",
+    penwidth=1.2,
+    margin="0.12,0.08"
+  ]
+
+  edge [
+    fontname="DejaVu Sans",
+    fontsize=9,
+    color="#5b6573",
+    arrowsize=0.7
+  ]
+
+  subgraph cluster_manual {
+    label="Ручная настройка (вне Terraform)";
+    style="rounded,dashed,filled";
+    color="#9ca3af";
+    fillcolor="#f3f4f6";
+    fontcolor="#374151";
+    fontsize=12;
+
+    org [label="Yandex Cloud\nOrganization + Billing", fillcolor="#e5e7eb"];
+    folder [label="Folder (каталог)\ncloud_id / folder_id", fillcolor="#e5e7eb"];
+    iam [label="IAM\nфедерация, пользователи,\nсервисные аккаунты, роли", fillcolor="#e5e7eb"];
+    dns [label="DNS-зона,\nTLS-сертификаты", fillcolor="#e5e7eb"];
+    quotas [label="Квоты, политики\nи согласования", fillcolor="#e5e7eb"];
+  }
+
+  subgraph cluster_ci {
+    label="CI/CD и рабочее место";
+    style="rounded,filled";
+    color="#3b82f6";
+    fillcolor="#eff6ff";
+    fontcolor="#1d4ed8";
+    fontsize=12;
+
+    engineer [label="Инженер / GitLab CI", fillcolor="#dbeafe"];
+    terraform [label="Terraform CLI\ninit → validate → plan → apply", fillcolor="#bfdbfe", penwidth=1.8];
+    state [label="Terraform state\n(local / Object Storage)", shape=cylinder, fillcolor="#dbeafe"];
+  }
+
+  subgraph cluster_cloud {
+    label="Yandex Cloud — ресурсы управляются Terraform";
+    style="rounded,filled";
+    color="#16a34a";
+    fillcolor="#f0fdf4";
+    fontcolor="#166534";
+    fontsize=12;
+
+    api [label="Yandex Cloud API", shape=ellipse, fillcolor="#dcfce7", penwidth=1.8];
+
+    subgraph cluster_network {
+      label="VPC future20-data (10.10.0.0/16)";
+      style="rounded,filled";
+      color="#86efac";
+      fillcolor="#ecfdf5";
+      fontcolor="#166534";
+      fontsize=11;
+
+      vpc [label="VPC network\nfuture20-data", fillcolor="#bbf7d0"];
+      pub [label="Public subnet a\n10.10.1.0/24", fillcolor="#bbf7d0"];
+      pra [label="Private subnet a\n10.10.10.0/24", fillcolor="#bbf7d0"];
+      prb [label="Private subnet b\n10.10.11.0/24", fillcolor="#bbf7d0"];
+      prd [label="Private subnet d\n10.10.12.0/24", fillcolor="#bbf7d0"];
+      nat [label="NAT gateway\nshared egress", fillcolor="#bbf7d0"];
+      rt [label="Route table\n0.0.0.0/0 → NAT", fillcolor="#bbf7d0"];
+      sg [label="Security groups\nbastion / data", fillcolor="#bbf7d0"];
+      ip [label="Static public IP\nbastion", fillcolor="#bbf7d0"];
+    }
+
+    subgraph cluster_compute {
+      label="Compute (IaaS)";
+      style="rounded,filled";
+      color="#4ade80";
+      fillcolor="#f7fee7";
+      fontcolor="#166534";
+      fontsize=11;
+
+      bastion [label="Bastion VM\n2 vCPU / 2 GB RAM\n20 GB boot", fillcolor="#bbf7d0"];
+      d1 [label="Data node 01\n4 vCPU / 16 GB RAM\n50 GB boot", fillcolor="#bbf7d0"];
+      d2 [label="Data node 02\n4 vCPU / 16 GB RAM\n50 GB boot", fillcolor="#bbf7d0"];
+      d3 [label="Data node 03\n4 vCPU / 16 GB RAM\n50 GB boot", fillcolor="#bbf7d0"];
+      disk1 [label="Data disk 01\n100 GB network-ssd", shape=cylinder, fillcolor="#bbf7d0"];
+      disk2 [label="Data disk 02\n100 GB network-ssd", shape=cylinder, fillcolor="#bbf7d0"];
+      disk3 [label="Data disk 03\n100 GB network-ssd", shape=cylinder, fillcolor="#bbf7d0"];
+    }
+
+    bucket [label="Object Storage\nlakehouse (Iceberg)\nversioning, no public access", shape=cylinder, fillcolor="#bbf7d0"];
+  }
+
+  internet [label="Internet", shape=ellipse, fillcolor="#fee2e2"];
+  admin [label="Администратор\n(SSH-клиент)", shape=ellipse, fillcolor="#fef9c3"];
+
+  subgraph cluster_legend {
+    label="Легенда";
+    style="rounded,dashed";
+    color="#9ca3af";
+    fontsize=11;
+
+    l_tf [label="Управляется Terraform", fillcolor="#bbf7d0"];
+    l_manual [label="Настраивается вручную", fillcolor="#e5e7eb"];
+    l_ext [label="Внешняя система", fillcolor="#fee2e2"];
+  }
+
+  org -> folder [style=dashed];
+  folder -> iam [style=dashed];
+  iam -> terraform [style=dashed, label="учётные данные"];
+  dns -> api [style=dashed, label="зона / TLS"];
+  quotas -> api [style=dashed, label="лимиты"];
+
+  engineer -> terraform [label="commit / запуск"];
+  terraform -> state [style=dashed, label="state"];
+  terraform -> api [label="create / update / delete", color="#16a34a", penwidth=1.8];
+
+  api -> vpc [style=dashed, color="#16a34a", label="managed"];
+  api -> sg [style=dashed, color="#16a34a"];
+  api -> bastion [style=dashed, color="#16a34a"];
+  api -> bucket [style=dashed, color="#16a34a"];
+
+  vpc -> pub [arrowhead=none];
+  vpc -> pra [arrowhead=none];
+  vpc -> prb [arrowhead=none];
+  vpc -> prd [arrowhead=none];
+
+  pra -> rt [style=dashed, arrowhead=none];
+  prb -> rt [style=dashed, arrowhead=none];
+  prd -> rt [style=dashed, arrowhead=none];
+  rt -> nat [label="default route"];
+  sg -> nat [style=dotted, arrowhead=none];
+
+  pub -> bastion [style=dotted, label="размещает"];
+  pra -> d1 [style=dotted, label="размещает"];
+  prb -> d2 [style=dotted, label="размещает"];
+  prd -> d3 [style=dotted, label="размещает"];
+
+  ip -> bastion [label="nat_ip_address"];
+  admin -> ip [label="SSH 22"];
+  bastion -> d2 [label="SSH / jump host", style=dashed];
+
+  d1 -> disk1 [label="secondary_disk"];
+  d2 -> disk2 [label="secondary_disk"];
+  d3 -> disk3 [label="secondary_disk"];
+
+  d2 -> nat [style=dashed, label="egress без public IP"];
+  nat -> internet [label="NAT"];
+  d1 -> bucket [style=dashed, label="lakehouse"];
+}
